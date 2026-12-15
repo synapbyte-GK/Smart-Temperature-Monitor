@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>IoT Temperature Monitor Pro | Ganesh Kumar</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&family=Fira+Code:wght@400;600&display=swap" rel="stylesheet"/>
+<link rel="stylesheet" href="style.css"/>
+</head>
+<body>
+<header>
+  <a href="../index.html" class="back">← Back to Portfolio</a>
+  <span class="logo">&lt;IoT Monitor Pro/&gt;</span>
+  <div class="badge" id="badge"><div class="pulse"></div><span id="badgeTxt">SIM</span></div>
+</header>
+<main>
+  <h1>🌡️ IoT Temperature Monitor <span style="font-size:.9rem;color:var(--a2)">PRO</span></h1>
+  <p class="sub">Multi-room live telemetry, smart alerts, configurable thresholds, CSV export &amp; optional real ESP32/DHT22 feed.</p>
+
+  <div class="g4" id="rooms"></div>
+
+  <div class="bar">
+    <button class="btn" id="bUnit" onclick="toggleUnit()">°C</button>
+    <button class="btn" id="bPause" onclick="togglePause()">⏸ Pause</button>
+    <button class="btn" id="bSound" onclick="toggleSound()">🔇 Sound off</button>
+    <select id="selInt" onchange="setInt(this.value)"><option value="1000">1s</option><option value="3000">3s</option><option value="5000">5s</option></select>
+    <select id="selWin" onchange="render()"><option value="20">Last 20</option><option value="50">Last 50</option><option value="100">Last 100</option></select>
+    <button class="btn" onclick="exportCSV()">⬇ Export CSV</button>
+    <button class="btn" onclick="resetAll()">↺ Reset</button>
+  </div>
+
+  <div class="g3">
+    <div class="card"><div class="ct">🌡️ Temperature · <span class="rn"></span></div>
+      <div class="gw"><svg class="gsvg" viewBox="0 0 160 100">
+        <defs><linearGradient id="tg"><stop offset="0" stop-color="#06b6d4"/><stop offset="1" stop-color="#f87171"/></linearGradient>
+        <linearGradient id="hg"><stop offset="0" stop-color="#7c3aed"/><stop offset="1" stop-color="#06b6d4"/></linearGradient></defs>
+        <path class="tr" d="M 20 90 A 70 70 0 0 1 140 90"/>
+        <path class="gf" id="tp" stroke="url(#tg)" stroke-dasharray="220" stroke-dashoffset="220" d="M 20 90 A 70 70 0 0 1 140 90"/></svg>
+        <div class="num" id="tv" style="color:#06b6d4">--</div><span class="pill" id="ts">...</span></div></div>
+    <div class="card"><div class="ct">💧 Humidity · <span class="rn"></span></div>
+      <div class="gw"><svg class="gsvg" viewBox="0 0 160 100">
+        <path class="tr" d="M 20 90 A 70 70 0 0 1 140 90"/>
+        <path class="gf" id="hp" stroke="url(#hg)" stroke-dasharray="220" stroke-dashoffset="220" d="M 20 90 A 70 70 0 0 1 140 90"/></svg>
+        <div class="num" id="hv" style="color:#a78bfa">--</div><span class="pill" id="hs">...</span></div></div>
+    <div class="card"><div class="ct">📊 Live Stats</div>
+      <div class="row"><span>Heat Index</span><span id="hi">--</span></div>
+      <div class="row"><span>Dew Point</span><span id="dp">--</span></div>
+      <div class="row"><span>Average</span><span id="av">--</span></div>
+      <div class="row"><span>Min / Max</span><span id="mm">--</span></div>
+      <div class="row"><span>Trend</span><span id="tr">--</span></div>
+      <div class="row"><span>Sensor</span><span id="sn" style="color:var(--good)">DHT22 (sim)</span></div></div>
+  </div>
+
+  <div class="g2">
+    <div class="card"><div class="ct">📈 Temperature History</div><canvas id="c1"></canvas></div>
+    <div class="card"><div class="ct">📈 Humidity History</div><canvas id="c2"></canvas></div>
+  </div>
+
+  <div class="g3">
+    <div class="card"><div class="ct">⚡ Recent Readings</div>
+      <table><thead><tr><th>Time</th><th>Temp</th><th>Hum</th><th>Status</th></tr></thead><tbody id="tb"></tbody></table></div>
+    <div class="card"><div class="ct">🔔 Alert Log</div><div class="alerts" id="al"></div></div>
+    <div class="card"><div class="ct">⚙️ Settings</div><div class="sl">
+      <label>Warning temp <b id="wv"></b></label><input type="range" id="sw" min="20" max="40" oninput="setT('warn',this.value)"/>
+      <label>Danger temp <b id="dv"></b></label><input type="range" id="sd" min="25" max="50" oninput="setT('danger',this.value)"/>
+      <label>Humidity limit <b id="uv"></b></label><input type="range" id="su" min="50" max="100" oninput="setT('hum',this.value)"/>
+      <label>Live sensor URL (Room 1)</label>
+      <input type="text" id="url" placeholder="http://192.168.x.x/data  → {&quot;temp&quot;:25,&quot;hum&quot;:50}" onchange="setUrl(this.value)"/>
+    </div></div>
+  </div>
+</main>
+
+<script src="script.js"></script>
+</body>
+</html>

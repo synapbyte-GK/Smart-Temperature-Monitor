@@ -1,0 +1,44 @@
+:root{--bg:#0a0a0f;--card:rgba(255,255,255,.05);--bd:rgba(255,255,255,.08);--a1:#7c3aed;--a2:#06b6d4;--tx:#f1f5f9;--sub:#94a3b8;--mut:#64748b;--good:#34d399;--warn:#fbbf24;--bad:#f87171}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Inter',sans-serif;background:var(--bg);color:var(--tx);min-height:100vh}
+header{background:rgba(10,10,15,.9);border-bottom:1px solid var(--bd);padding:1rem 2rem;display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:100;backdrop-filter:blur(20px)}
+.logo{font-family:'Fira Code',monospace;font-weight:700;background:linear-gradient(135deg,#a78bfa,#38bdf8);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+.back{color:var(--sub);font-size:.85rem;text-decoration:none}.back:hover{color:var(--a2)}
+.badge{display:flex;align-items:center;gap:.5rem;font:.8rem 'Fira Code',monospace;color:var(--good)}
+.pulse{width:8px;height:8px;border-radius:50%;background:currentColor;animation:p 1.5s infinite}
+@keyframes p{50%{opacity:.4;transform:scale(1.4)}}
+main{max-width:1200px;margin:0 auto;padding:2rem 1.5rem}
+h1{font-size:1.8rem;font-weight:800}.sub{color:var(--sub);font-size:.9rem;margin:.3rem 0 1.5rem}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:16px;padding:1.3rem}
+.ct{font:.72rem 'Fira Code',monospace;color:var(--mut);text-transform:uppercase;letter-spacing:.08em;margin-bottom:1rem}
+.g4{display:grid;grid-template-columns:repeat(4,1fr);gap:1rem;margin-bottom:1.5rem}
+.g3{display:grid;grid-template-columns:repeat(3,1fr);gap:1.5rem;margin-bottom:1.5rem}
+.g2{display:grid;grid-template-columns:repeat(2,1fr);gap:1.5rem;margin-bottom:1.5rem}
+.room{cursor:pointer;transition:.3s;position:relative}
+.room:hover{transform:translateY(-3px)}.room.on{border-color:var(--a2);box-shadow:0 0 0 1px var(--a2)}
+.room b{font-size:.85rem}.room .v{font:600 1.5rem 'Fira Code',monospace;margin:.3rem 0}
+.room small{color:var(--sub);font-size:.78rem}
+.dot{position:absolute;top:1rem;right:1rem;width:10px;height:10px;border-radius:50%}
+.gw{display:flex;flex-direction:column;align-items:center;gap:.8rem}
+.gsvg{width:170px;height:105px;overflow:visible}
+.tr{fill:none;stroke:rgba(255,255,255,.06);stroke-width:14;stroke-linecap:round}
+.gf{fill:none;stroke-width:14;stroke-linecap:round;transition:stroke-dashoffset 1s}
+.num{font-size:2.2rem;font-weight:800;text-align:center}
+.pill{display:inline-block;padding:.2rem .7rem;border-radius:99px;font-size:.72rem;font-weight:600;border:1px solid}
+.row{display:flex;justify-content:space-between;padding:.55rem 0;border-bottom:1px solid var(--bd);font-size:.85rem;color:var(--sub)}
+.row:last-child{border:0}.row span:last-child{font:600 .88rem 'Fira Code',monospace;color:var(--tx)}
+canvas{width:100%;height:200px;display:block}
+table{width:100%;border-collapse:collapse;font-size:.82rem}
+th{font-size:.7rem;color:var(--mut);text-transform:uppercase;text-align:left;padding:.4rem .6rem;border-bottom:1px solid var(--bd)}
+td{padding:.5rem .6rem;border-bottom:1px solid rgba(255,255,255,.03);color:var(--sub)}
+td:first-child{font-family:'Fira Code',monospace;color:var(--tx);font-size:.78rem}
+.alerts{display:flex;flex-direction:column;gap:.5rem;max-height:260px;overflow-y:auto}
+.al{padding:.65rem .8rem;border-radius:10px;font-size:.82rem;border:1px solid}
+.al small{display:block;font:.7rem 'Fira Code',monospace;color:var(--mut);margin-top:.15rem}
+.bar{display:flex;gap:.6rem;flex-wrap:wrap;align-items:center;margin-bottom:1.5rem}
+.btn{padding:.45rem 1.1rem;border-radius:99px;border:1px solid var(--bd);background:var(--card);color:var(--sub);font:.8rem 'Inter';cursor:pointer;transition:.3s}
+.btn:hover,.btn.on{background:linear-gradient(135deg,var(--a1),var(--a2));color:#fff;border-color:transparent}
+select,input[type=text]{background:var(--card);border:1px solid var(--bd);color:var(--tx);padding:.45rem .8rem;border-radius:99px;font:.8rem 'Inter'}
+.sl{display:grid;gap:.9rem}.sl label{font-size:.8rem;color:var(--sub);display:flex;justify-content:space-between}
+.sl input{width:100%;accent-color:var(--a1)}
+@media(max-width:800px){.g4{grid-template-columns:1fr 1fr}.g3,.g2{grid-template-columns:1fr}}
